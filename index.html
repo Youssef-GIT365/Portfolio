@@ -1,0 +1,1395 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Youssef Ahmed · Flutter Developer</title>
+    <meta name="theme-color" content="#101722" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Fustat:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* =====================================================================
+         YOUSSEF AHMED — ARCHIVAL ARCHITECT'S DESK CONCEPT
+         Same calm, tactile, real-world soul — 100% original physical artifacts:
+         Shipping Waybill (Nawy Orders) · Detective Evidence Folder (Elmwood)
+         35mm Cinema Pass (Movies App) · Vertical Press Pass · Dymo Labels · Cairo Postcard
+         ===================================================================== */
+      :root {
+        /* Calm Deep Blueprint Slate Desk (Smooth — Zero Grain) */
+        --desk: #101722;
+        --desk-deep: #0b1018;
+        --desk-line: #1e2a3b;
+        --on-desk: #f3f0e8;
+        --on-desk-muted: #9aa7ba;
+        --accent-gold: #e6c66e;
+
+        /* Tactile Paper & Kraft Materials */
+        --paper: #f5f1e8;
+        --kraft: #dec395;
+        --kraft-dark: #c9ab78;
+        --cinema: #ead8c7;
+        --paper-line: #d7d1c3;
+        --ink: #171a21;
+        --ink-2: #4b515e;
+        --ink-3: #767d8c;
+        --cobalt: #1f4db8;
+        --crimson: #b52d26;
+        --phone: #0d1016;
+        --phone-rim: #2a3140;
+
+        --font-sans: "Fustat", system-ui, sans-serif;
+        --font-mono: "IBM Plex Mono", monospace;
+        --font-hand: "Aref Ruqaa", serif;
+
+        --shadow-soft: 0 1px 2px rgba(4, 7, 14, 0.45), 0 14px 28px -12px rgba(3, 6, 12, 0.72);
+        --shadow-lift: 0 2px 4px rgba(4, 7, 14, 0.4), 0 24px 40px -14px rgba(3, 6, 12, 0.85);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--desk);
+        color: var(--on-desk);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--desk);
+        color: var(--on-desk);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      a, button { cursor: pointer; }
+      :focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 3px; }
+
+      .w {
+        width: min(1180px, 100% - 40px);
+        margin-inline: auto;
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .hand {
+        font-family: var(--font-hand);
+        font-weight: 700;
+      }
+
+      /* =====================================================================
+         TOP BAR — CLEAN ARCHITECTURAL INDEX STRIP
+         ===================================================================== */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        background: var(--desk-deep);
+        border-bottom: 1px solid var(--desk-line);
+      }
+
+      .topbar__in {
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .plate-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--on-desk);
+      }
+
+      .plate-badge {
+        padding: 4px 10px;
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 3px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .plate-name {
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .nav-index {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .nav-index a {
+        text-decoration: none;
+        color: var(--on-desk-muted);
+        font-size: 14.5px;
+        font-weight: 600;
+        transition: color 160ms ease;
+      }
+
+      .nav-index a span {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--accent-gold);
+        margin-inline-end: 6px;
+      }
+
+      .nav-index a:hover { color: var(--on-desk); }
+
+      .nav-end {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .btn-lang {
+        background: transparent;
+        border: none;
+        color: var(--on-desk);
+        font-family: var(--font-sans);
+        font-size: 14.5px;
+        font-weight: 700;
+        padding: 6px 8px;
+      }
+      .btn-lang:hover { color: var(--accent-gold); }
+
+      .btn-outline-sm {
+        padding: 7px 15px;
+        border-radius: 5px;
+        border: 1.5px solid var(--desk-line);
+        color: var(--on-desk);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: border-color 160ms ease;
+      }
+      .btn-outline-sm:hover { border-color: var(--on-desk); }
+
+      /* =====================================================================
+         HERO — CALM SPLIT + PINNED SPEC CARD & CLEAN PHONE MOCKUP
+         ===================================================================== */
+      .hero {
+        padding: 64px 0 88px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 56px;
+        align-items: center;
+      }
+
+      /* Kraft Specimen Tag */
+      .kraft-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--kraft);
+        color: var(--ink);
+        padding: 8px 16px 8px 12px;
+        border-radius: 3px;
+        box-shadow: var(--shadow-soft);
+        transform: rotate(-1.2deg);
+        margin-bottom: 30px;
+      }
+
+      .kraft-tag__hole {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--desk);
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+      }
+
+      .hero-h1 {
+        margin: 0;
+        font-size: clamp(40px, 4.8vw, 64px);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.025em;
+      }
+
+      .hero-lead {
+        margin: 22px 0 32px;
+        font-size: 19px;
+        color: var(--on-desk-muted);
+        max-width: 44ch;
+        line-height: 1.55;
+      }
+
+      .hero-ctas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .btn-paper {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 13px 22px;
+        border-radius: 6px;
+        background: var(--paper);
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 15.5px;
+        font-weight: 700;
+        box-shadow: 0 3px 0 #070b11;
+        transition: transform 160ms ease, box-shadow 160ms ease;
+      }
+      .btn-paper:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 0 #070b11;
+      }
+
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 13px 20px;
+        border-radius: 6px;
+        border: 1.5px solid #35455e;
+        color: var(--on-desk);
+        text-decoration: none;
+        font-size: 15.5px;
+        font-weight: 600;
+        transition: border-color 160ms ease, background 160ms ease;
+      }
+      .btn-ghost:hover {
+        border-color: var(--on-desk);
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .status-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 22px;
+        color: var(--on-desk);
+        font-size: 14.5px;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--on-desk-muted);
+        text-underline-offset: 4px;
+      }
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent-gold);
+      }
+
+      /* Right Hero Workbench: Pinned Spec Card + Clean Phone */
+      .hero-bench {
+        display: grid;
+        grid-template-columns: 0.78fr 1fr;
+        gap: 18px;
+        align-items: center;
+      }
+
+      .spec-slip {
+        background: var(--paper);
+        color: var(--ink);
+        padding: 20px 18px;
+        border-radius: 3px;
+        box-shadow: var(--shadow-soft);
+        transform: rotate(-3.2deg);
+        position: relative;
+      }
+
+      .paperclip {
+        position: absolute;
+        top: -14px;
+        inset-inline-end: 18px;
+        color: #7d8799;
+      }
+
+      .spec-slip__row {
+        display: flex;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        padding: 6px 0;
+        border-bottom: 1px dashed var(--paper-line);
+      }
+      .spec-slip__row span:first-child { color: var(--ink-3); }
+      .spec-slip__row span:last-child { font-weight: 700; color: var(--ink); }
+
+      .phone-shell {
+        background: var(--phone);
+        border: 1.5px solid var(--phone-rim);
+        border-radius: 32px;
+        padding: 9px;
+        box-shadow: 0 28px 56px -18px rgba(0, 0, 0, 0.8);
+        transform: rotate(1.5deg);
+      }
+
+      .phone-inner {
+        background: #141a26;
+        border-radius: 24px;
+        padding: 16px;
+        min-height: 316px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .phone-notch {
+        width: 60px;
+        height: 12px;
+        border-radius: 99px;
+        background: #090c12;
+        margin: 0 auto 14px;
+      }
+
+      .phone-card {
+        background: #1b2435;
+        border: 1px solid #2b3850;
+        border-radius: 14px;
+        padding: 16px;
+      }
+
+      .phone-tabs {
+        display: flex;
+        gap: 6px;
+        margin-top: 16px;
+      }
+
+      .ptab {
+        flex: 1;
+        padding: 8px 6px;
+        border-radius: 6px;
+        border: 1px solid var(--desk-line);
+        background: var(--desk-deep);
+        color: var(--on-desk-muted);
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 700;
+        transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+      }
+      .ptab.is-active {
+        background: var(--paper);
+        color: var(--ink);
+        border-color: var(--paper);
+      }
+
+      /* =====================================================================
+         SECTION WRAPPER
+         ===================================================================== */
+      .sec {
+        padding: 96px 0;
+        border-top: 1px solid var(--desk-line);
+      }
+
+      .sec-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 16px;
+        margin-bottom: 52px;
+      }
+
+      .sec-h2 {
+        margin: 0;
+        font-size: clamp(32px, 3.8vw, 44px);
+        font-weight: 700;
+        line-height: 1.08;
+      }
+
+      .sec-note {
+        font-family: var(--font-hand);
+        font-size: 26px;
+        color: var(--accent-gold);
+      }
+
+      /* =====================================================================
+         WORK — 3 COMPLETELY ORIGINAL PHYSICAL ARTIFACTS
+         1. Shipping Waybill (Nawy Orders)
+         2. Kraft Detective Evidence Folder (Elmwood)
+         3. 35mm Cinema Film Pass (Movies App)
+         ===================================================================== */
+      .artifacts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 34px;
+        align-items: start;
+      }
+
+      .artifact-btn {
+        background: transparent;
+        border: none;
+        padding: 0;
+        text-align: start;
+        color: inherit;
+        font-family: inherit;
+        width: 100%;
+      }
+
+      .artifact-lift {
+        transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      .artifact-btn:nth-child(1) .artifact-lift { transform: rotate(-1.8deg); }
+      .artifact-btn:nth-child(2) { margin-top: 34px; }
+      .artifact-btn:nth-child(2) .artifact-lift { transform: rotate(1.4deg); }
+      .artifact-btn:nth-child(3) { margin-top: 14px; }
+      .artifact-btn:nth-child(3) .artifact-lift { transform: rotate(-1.2deg); }
+
+      .artifact-btn:hover .artifact-lift {
+        transform: translateY(-7px) rotate(0deg);
+      }
+
+      /* ARTIFACT 1: SHIPPING WAYBILL (NAWY ORDERS) */
+      .waybill {
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 3px;
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+        position: relative;
+      }
+      .waybill__bar {
+        background: var(--ink);
+        color: var(--paper);
+        padding: 10px 16px;
+        display: flex;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        font-weight: 700;
+      }
+      .waybill__body {
+        padding: 18px 18px 20px;
+      }
+      .waybill__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border: 1.5px solid var(--ink);
+        margin: 12px 0 14px;
+      }
+      .waybill__cell {
+        padding: 8px 10px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+      }
+      .waybill__cell:first-child {
+        border-inline-end: 1.5px solid var(--ink);
+      }
+      .waybill__barcode {
+        height: 30px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--ink) 0 2px, transparent 2px 4px,
+          var(--ink) 4px 7px, transparent 7px 9px,
+          var(--ink) 9px 11px, transparent 11px 14px
+        );
+      }
+
+      /* ARTIFACT 2: KRAFT DETECTIVE EVIDENCE FOLDER (ELMWOOD) */
+      .evidence {
+        position: relative;
+        padding-top: 22px;
+      }
+      .evidence__tab {
+        display: inline-block;
+        background: var(--kraft-dark);
+        color: var(--ink);
+        padding: 5px 16px;
+        border-radius: 6px 6px 0 0;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        margin-inline-start: 14px;
+      }
+      .evidence__body {
+        background: var(--kraft);
+        color: var(--ink);
+        border-radius: 4px;
+        padding: 20px 18px 22px;
+        box-shadow: var(--shadow-soft);
+        position: relative;
+      }
+      .evidence__clasp {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 2px solid #8a6d3b;
+        background: #b59457;
+        position: absolute;
+        top: 14px;
+        inset-inline-end: 16px;
+      }
+      .evidence__stamp {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 3px 10px;
+        border: 2.5px solid var(--crimson);
+        color: var(--crimson);
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        font-weight: 700;
+        transform: rotate(-5deg);
+      }
+
+      /* ARTIFACT 3: 35MM CINEMA FILM PASS (MOVIES APP) */
+      .cinema-pass {
+        background: var(--cinema);
+        color: var(--ink);
+        border-radius: 4px;
+        box-shadow: var(--shadow-soft);
+        display: grid;
+        grid-template-columns: 22px 1fr 22px;
+        overflow: hidden;
+      }
+      .sprockets {
+        background: #1a1d24;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        align-items: center;
+        padding: 10px 0;
+      }
+      .sprockets i {
+        width: 10px;
+        height: 12px;
+        border-radius: 2px;
+        background: var(--cinema);
+        display: block;
+      }
+      .cinema-pass__in {
+        padding: 18px 16px;
+      }
+
+      .artifact-caption {
+        margin-top: 22px;
+      }
+      .artifact-caption h3 {
+        margin: 0 0 4px;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--on-desk);
+      }
+      .artifact-caption p {
+        margin: 0;
+        font-size: 15px;
+        color: var(--on-desk-muted);
+      }
+
+      /* =====================================================================
+         ABOUT — VERTICAL LANYARD PRESS PASS + DYMO EMBOSSED LABEL STRIPS
+         ===================================================================== */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 68px;
+        align-items: center;
+      }
+
+      .press-pass {
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 14px;
+        box-shadow: var(--shadow-soft);
+        padding: 18px 20px 22px;
+        transform: rotate(-2deg);
+        position: relative;
+      }
+
+      .press-pass__slot {
+        width: 54px;
+        height: 10px;
+        border-radius: 99px;
+        background: var(--desk);
+        margin: 0 auto 14px;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .press-pass__head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .press-pass__photo {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+        object-position: center 14%;
+        border-radius: 6px;
+        border: 1px solid #c9c3b5;
+        display: block;
+        margin-bottom: 14px;
+      }
+
+      .press-pass__sign {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px dashed var(--paper-line);
+      }
+
+      /* Classic Embossed Dymo Label-Maker Strips (100% Different from Rubber Stamps!) */
+      .dymo-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 11px 10px;
+        max-width: 540px;
+        margin: 34px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .dymo {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 2px;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        background: #070a0f;
+        color: #f3f0e8;
+        border: 1px solid #2b374b;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        transform: rotate(var(--r, -1deg));
+        user-select: none;
+      }
+
+      .dymo--gold {
+        background: var(--accent-gold);
+        color: #14171d;
+        border-color: #bfa04c;
+      }
+
+      .dymo--crimson {
+        background: var(--crimson);
+        color: #fff;
+        border-color: #8f211c;
+      }
+
+      /* =====================================================================
+         CONTACT — CAIRO AIR-MAIL POSTCARD (PAR AVION)
+         ===================================================================== */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 56px;
+        align-items: start;
+      }
+
+      .direct-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .direct-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 18px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 15.5px;
+      }
+
+      .direct-btn--paper {
+        background: var(--paper);
+        color: var(--ink);
+        box-shadow: 0 3px 0 #070b11;
+      }
+
+      .direct-btn--line {
+        border: 1.5px solid #2c3b52;
+        color: var(--on-desk);
+      }
+      .direct-btn--line:hover { border-color: var(--on-desk); }
+
+      /* Air-Mail Postcard */
+      .postcard {
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 4px;
+        box-shadow: var(--shadow-soft);
+        padding: 8px;
+        background-image: repeating-linear-gradient(
+          -45deg,
+          var(--crimson) 0 10px,
+          var(--paper) 10px 18px,
+          var(--cobalt) 18px 28px,
+          var(--paper) 28px 36px
+        );
+      }
+
+      .postcard__in {
+        background: var(--paper);
+        padding: 26px 28px;
+        border-radius: 2px;
+      }
+
+      .postcard__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        border-bottom: 1.5px solid var(--ink);
+        padding-bottom: 14px;
+        margin-bottom: 20px;
+      }
+
+      .postage-stamp {
+        width: 68px;
+        height: 76px;
+        border: 2px dashed var(--cobalt);
+        padding: 6px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        text-align: center;
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        font-weight: 700;
+        color: var(--cobalt);
+        flex-shrink: 0;
+      }
+
+      .pc-field { margin-bottom: 16px; }
+      .pc-field label {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--ink-2);
+        margin-bottom: 4px;
+      }
+      .pc-field input {
+        width: 100%;
+        background: transparent;
+        border: none;
+        border-bottom: 1.5px solid var(--ink-2);
+        padding: 7px 0;
+        font-family: var(--font-sans);
+        font-size: 16px;
+        color: var(--ink);
+      }
+      .pc-field input:focus { outline: none; border-bottom-color: var(--cobalt); }
+      .pc-field textarea {
+        width: 100%;
+        min-height: 92px;
+        border: none;
+        resize: vertical;
+        background: repeating-linear-gradient(transparent 0 26px, var(--paper-line) 26px 27px);
+        line-height: 27px;
+        font-family: var(--font-sans);
+        font-size: 15.5px;
+        color: var(--ink);
+        padding: 0;
+      }
+      .pc-field textarea:focus { outline: none; }
+
+      .pc-send {
+        padding: 11px 22px;
+        border-radius: 4px;
+        border: 2px solid var(--cobalt);
+        background: var(--cobalt);
+        color: #fff;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+      .pc-send:hover { opacity: 0.92; }
+
+      /* Case Study Clean Modal */
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 120;
+        background: rgba(5, 9, 15, 0.8);
+        backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .modal.is-open { display: flex; }
+      .modal__panel {
+        width: min(740px, 100%);
+        max-height: 88vh;
+        overflow-y: auto;
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 6px;
+        padding: 30px 32px;
+        box-shadow: var(--shadow-lift);
+      }
+
+      .footer {
+        background: var(--desk-deep);
+        border-top: 1px solid var(--desk-line);
+        padding: 26px 0;
+        font-size: 14px;
+        color: var(--on-desk-muted);
+      }
+      .footer__in {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .footer a { color: var(--on-desk-muted); text-decoration: none; font-weight: 600; }
+      .footer a:hover { color: var(--accent-gold); }
+
+      @media (max-width: 960px) {
+        .hero-grid, .artifacts-grid, .about-grid, .contact-grid {
+          grid-template-columns: 1fr;
+        }
+        .artifact-btn:nth-child(n) { margin-top: 0; }
+        .nav-index { display: none; }
+        .press-pass { max-width: 320px; margin-inline: auto; }
+      }
+      @media (max-width: 620px) {
+        .hero-bench { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="w topbar__in">
+        <a class="plate-brand" href="#top">
+          <span class="plate-badge">YA · 001</span>
+          <span class="plate-name" data-en="Youssef Ahmed" data-ar="يوسف أحمد">Youssef Ahmed</span>
+        </a>
+
+        <nav class="nav-index" aria-label="Primary">
+          <a href="#work"><span>01</span><b data-en="Work" data-ar="أعمالي">Work</b></a>
+          <a href="#about"><span>02</span><b data-en="About" data-ar="عني">About</b></a>
+          <a href="#contact"><span>03</span><b data-en="Contact" data-ar="تواصل">Contact</b></a>
+        </nav>
+
+        <div class="nav-end">
+          <button type="button" class="btn-lang" id="lang-btn">العربية</button>
+          <a class="btn-outline-sm" href="https://github.com/Youssef-GIT365" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="w hero-grid">
+          <div>
+            <div class="kraft-tag">
+              <span class="kraft-tag__hole" aria-hidden="true"></span>
+              <div>
+                <div class="mono" style="font-size:11px;color:var(--ink-2);">BUILD LOG · CAIRO, EG</div>
+                <div class="hand" style="font-size:22px;color:var(--cobalt);line-height:1.1;">يوسف أحمد</div>
+              </div>
+            </div>
+
+            <h1 class="hero-h1" data-en="I build Flutter apps made for real use." data-ar="ببني تطبيقات Flutter للاستخدام الحقيقي.">
+              I build Flutter apps made for real use.
+            </h1>
+
+            <p
+              class="hero-lead"
+              data-en="Flutter developer at ITECH in Cairo. Built a 19-module multi-tenant white-label food ordering app (SignalR, AWS S3, GoRouter, Clean Architecture), an AI detective game, and a Clean Architecture Movies app."
+              data-ar="مطور Flutter في ITECH بالقاهرة. بنيت تطبيق طلبات أكل White-Label Multi-Tenant من ١٩ موديول (SignalR وAWS S3 وGoRouter وClean Architecture)، ولعبة تحقيق بالذكاء الاصطناعي، وتطبيق أفلام بـ Clean Architecture."
+            >
+              Flutter developer at ITECH in Cairo. Built a 19-module multi-tenant white-label food ordering app (SignalR, AWS S3, GoRouter, Clean Architecture), an AI detective game, and a Clean Architecture Movies app.
+            </p>
+
+            <div class="hero-ctas">
+              <a class="btn-paper" href="#work" data-en="See the three builds ↓" data-ar="شوف المشاريع التلاتة ↓">See the three builds ↓</a>
+              <a class="btn-ghost" href="#contact" data-en="Send a postcard" data-ar="ابعتلي رسالة">Send a postcard</a>
+            </div>
+
+            <div>
+              <a class="status-row" href="#contact">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span data-en="Open to Flutter roles" data-ar="متاح لفرص عمل Flutter">Open to Flutter roles</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Workbench: Paperclipped Spec Slip + Clean Phone -->
+          <div>
+            <div class="hero-bench">
+              <div class="spec-slip">
+                <svg class="paperclip" width="22" height="34" viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M18 10v16a6 6 0 0 1-12 0V8a4 4 0 0 1 8 0v15a2 2 0 0 1-4 0V11" />
+                </svg>
+                <div class="mono" style="font-size:11px;color:var(--cobalt);font-weight:700;margin-bottom:8px;">APP SPEC SHEET</div>
+                <div class="spec-slip__row"><span>MODULES</span><span>19 CLEAN</span></div>
+                <div class="spec-slip__row"><span>STATE</span><span>BLOC / CUBIT</span></div>
+                <div class="spec-slip__row"><span>REALTIME</span><span>SIGNALR · FCM</span></div>
+                <div class="spec-slip__row"><span>GUARD</span><span>SENTRY · S3</span></div>
+                <div class="hand" style="font-size:19px;color:var(--cobalt);margin-top:10px;">كود نضيف ومستقر</div>
+              </div>
+
+              <div class="phone-shell">
+                <div class="phone-inner">
+                  <div>
+                    <div class="phone-notch" aria-hidden="true"></div>
+                    <div class="mono" style="font-size:10.5px;color:var(--accent-gold);margin-bottom:10px;" id="ph-tag">01 · NAWY ORDERS</div>
+                    <div class="phone-card">
+                      <h2 style="margin:0 0 6px;font-size:19px;color:var(--on-desk);" id="ph-title">Nawy Orders</h2>
+                      <p style="margin:0;font-size:13.5px;color:var(--on-desk-muted);line-height:1.5;" id="ph-desc">
+                        Multi-tenant white-label food ordering app powering 3+ restaurant brands from one codebase with SignalR tracking & S3 payment proofs.
+                      </p>
+                      <div class="mono" style="margin-top:14px;font-size:10.5px;color:#68d391;" id="ph-metric">● 19 MODULES · MULTI-TENANT · SIGNALR</div>
+                    </div>
+                  </div>
+                  <div class="mono" style="font-size:10px;color:var(--on-desk-muted);text-align:center;">FLUTTER · ANDROID & IOS</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="phone-tabs" id="phone-tabs">
+              <button type="button" class="ptab is-active" data-app="0">Nawy Orders</button>
+              <button type="button" class="ptab" data-app="1">Elmwood</button>
+              <button type="button" class="ptab" data-app="2">Movies App</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORK: 3 ORIGINAL TACTILE ARTIFACTS -->
+      <section class="sec" id="work">
+        <div class="w">
+          <div class="sec-head">
+            <h2 class="sec-h2" data-en="Three objects on the desk." data-ar="تلات مشاريع على المكتب.">Three objects on the desk.</h2>
+            <span class="sec-note" data-en="اضغط على أي واحد" data-ar="اضغط لفتح التفاصيل">اضغط على أي واحد</span>
+          </div>
+
+          <div class="artifacts-grid">
+            <!-- 1. NAWY ORDERS — SHIPPING WAYBILL -->
+            <button type="button" class="artifact-btn" data-open="nawy">
+              <div class="artifact-lift">
+                <div class="waybill">
+                  <div class="waybill__bar">
+                    <span>WHITE-LABEL · 3 BRANDS</span>
+                    <span>19 MODULES</span>
+                  </div>
+                  <div class="waybill__body">
+                    <div class="mono" style="font-size:11px;color:var(--ink-3);">MULTI-TENANT · FOOD ORDERING</div>
+                    <div style="font-size:24px;font-weight:800;line-height:1.1;margin-top:2px;">NAWY ORDERS</div>
+                    <div class="waybill__grid">
+                      <div class="waybill__cell">
+                        <div style="color:var(--ink-3);font-size:9.5px;">REAL-TIME</div>
+                        <strong>SIGNALR · FCM</strong>
+                      </div>
+                      <div class="waybill__cell">
+                        <div style="color:var(--ink-3);font-size:9.5px;">CHECKOUT</div>
+                        <strong>S3 PROOF · IDEMP.</strong>
+                      </div>
+                    </div>
+                    <div class="waybill__barcode" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="artifact-caption">
+                <h3 data-en="Nawy Orders" data-ar="ناوي أوردرز">Nawy Orders</h3>
+                <p data-en="White-label multi-tenant food ordering · 19 modules" data-ar="تطبيق طلبات أكل White-Label Multi-Tenant · ١٩ موديول">White-label multi-tenant food ordering · 19 modules</p>
+              </div>
+            </button>
+
+            <!-- 2. ELMWOOD — KRAFT DETECTIVE EVIDENCE FOLDER -->
+            <button type="button" class="artifact-btn" data-open="elmwood">
+              <div class="artifact-lift">
+                <div class="evidence">
+                  <span class="evidence__tab">CASE FILE · #01</span>
+                  <div class="evidence__body">
+                    <span class="evidence__clasp" aria-hidden="true"></span>
+                    <div class="mono" style="font-size:11px;color:#5c4724;">DETECTIVE ENGINE</div>
+                    <div style="font-size:24px;font-weight:800;line-height:1.1;margin:4px 0 8px;">ELMWOOD GAME</div>
+                    <div style="font-size:13.5px;color:#3d311c;line-height:1.45;">
+                      Interactive AI suspect interrogation, branching clues & Node.js case server.
+                    </div>
+                    <span class="evidence__stamp">CASE OPEN · AI</span>
+                  </div>
+                </div>
+              </div>
+              <div class="artifact-caption">
+                <h3 data-en="Elmwood Game" data-ar="لعبة Elmwood">Elmwood Game</h3>
+                <p data-en="AI detective mystery · Gemini & Node.js" data-ar="لعبة تحقيق بالذكاء الاصطناعي">AI detective mystery · Gemini & Node.js</p>
+              </div>
+            </button>
+
+            <!-- 3. MOVIES APP — 35MM CINEMA FILM PASS -->
+            <button type="button" class="artifact-btn" data-open="movies">
+              <div class="artifact-lift">
+                <div class="cinema-pass">
+                  <div class="sprockets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="cinema-pass__in">
+                    <div class="mono" style="font-size:10.5px;color:var(--crimson);font-weight:700;">35MM · NOW SHOWING</div>
+                    <div style="font-size:24px;font-weight:800;line-height:1.1;margin:4px 0 10px;">MOVIES APP</div>
+                    <div class="spec-slip__row"><span>ARCH</span><span>CLEAN</span></div>
+                    <div class="spec-slip__row"><span>STATE</span><span>BLOC</span></div>
+                    <div class="spec-slip__row"><span>NET/DI</span><span>DIO · GET_IT</span></div>
+                    <div class="mono" style="font-size:10px;color:var(--ink-2);margin-top:10px;">DARTZ · SHIMMER · CACHE</div>
+                  </div>
+                  <div class="sprockets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <div class="artifact-caption">
+                <h3 data-en="Movies App" data-ar="تطبيق الأفلام">Movies App</h3>
+                <p data-en="Clean Architecture · flutter_bloc & Dio" data-ar="Clean Architecture · flutter_bloc وDio">Clean Architecture · flutter_bloc & Dio</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT: VERTICAL LANYARD PRESS PASS + EMBOSSED DYMO LABELS -->
+      <section class="sec" id="about">
+        <div class="w about-grid">
+          <article class="press-pass" aria-label="Developer Press Pass">
+            <div class="press-pass__slot" aria-hidden="true"></div>
+            <div class="press-pass__head">
+              <span>ITECH · CAIRO</span>
+              <span style="color:var(--cobalt);">PASS № 001</span>
+            </div>
+            <img class="press-pass__photo" src="./youssef.jpg" alt="Youssef Ahmed" />
+            <div style="font-size:21px;font-weight:800;line-height:1.1;" data-en="Youssef Ahmed" data-ar="يوسف أحمد">Youssef Ahmed</div>
+            <div class="mono" style="font-size:11.5px;color:var(--cobalt);font-weight:700;margin-top:3px;">FLUTTER DEVELOPER</div>
+            <div class="press-pass__sign">
+              <div>
+                <div class="hand" style="font-size:23px;color:var(--cobalt);line-height:1;">يوسف أحمد</div>
+                <span class="mono" style="font-size:9.5px;color:var(--ink-3);">CAIRO · EGYPT</span>
+              </div>
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+                <rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" />
+                <rect x="6" y="6" width="4" height="4" />
+                <rect x="26" y="2" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" />
+                <rect x="30" y="6" width="4" height="4" />
+                <rect x="2" y="26" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" />
+                <rect x="6" y="30" width="4" height="4" />
+                <rect x="19" y="19" width="5" height="5" />
+                <rect x="28" y="26" width="6" height="6" />
+              </svg>
+            </div>
+          </article>
+
+          <div>
+            <h2 class="sec-h2" data-en="The engineer behind the builds." data-ar="المهندس اللي ورا الشغل.">
+              The engineer behind the builds.
+            </h2>
+            <p
+              class="hero-lead"
+              style="margin-top:18px;margin-bottom:0;"
+              data-en="I care about apps that feel fast on real phones: clean architecture that stays readable six months later, predictable BLoC states, Firebase & REST APIs, and Sentry watching every release."
+              data-ar="بهتم بالتطبيقات اللي تشتغل بسلاسة على أجهزة حقيقية: Clean Architecture واضحة، إدارة حالة بـ BLoC، ربط Firebase وREST APIs، ومراقبة مستمرة للأعطال بـ Sentry."
+            >
+              I care about apps that feel fast on real phones: clean architecture that stays readable six months later, predictable BLoC states, Firebase & REST APIs, and Sentry watching every release.
+            </p>
+
+            <!-- Embossed Dymo Tape Labels (Static & Tactile!) -->
+            <ul class="dymo-list" aria-label="Tools">
+              <li class="dymo dymo--gold" style="--r: -2deg">FLUTTER</li>
+              <li class="dymo" style="--r: 1.5deg">DART</li>
+              <li class="dymo" style="--r: -1deg">BLOC / CUBIT</li>
+              <li class="dymo dymo--crimson" style="--r: 2deg">SENTRY</li>
+              <li class="dymo" style="--r: -2.2deg">SIGNALR</li>
+              <li class="dymo" style="--r: 1.2deg">FIREBASE / FCM</li>
+              <li class="dymo" style="--r: -1.6deg">GOROUTER</li>
+              <li class="dymo" style="--r: 1.8deg">DIO · RETROFIT</li>
+              <li class="dymo dymo--gold" style="--r: -1.4deg">CLEAN ARCH</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT: CAIRO AIR-MAIL POSTCARD -->
+      <section class="sec" id="contact">
+        <div class="w contact-grid">
+          <div>
+            <h2 class="sec-h2" data-en="Need a Flutter developer?" data-ar="محتاج مطور Flutter؟">Need a Flutter developer?</h2>
+            <div class="sec-note" style="margin-top:8px;">ابعتلي</div>
+
+            <div class="direct-stack">
+              <a class="direct-btn direct-btn--paper" href="https://wa.me/201091613465" target="_blank" rel="noopener">
+                <span>WhatsApp · 01091613465</span>
+                <span class="mono" style="font-size:11px;color:var(--ink-2);" data-en="FASTEST" data-ar="الأسرع">FASTEST</span>
+              </a>
+              <a class="direct-btn direct-btn--line" href="mailto:youssefahmed.bf@gmail.com">
+                <span>youssefahmed.bf@gmail.com</span>
+                <span>↗</span>
+              </a>
+              <a class="direct-btn direct-btn--line" href="https://www.linkedin.com/in/youssef-ahmed-739438308/" target="_blank" rel="noopener">
+                <span>LinkedIn · Youssef Ahmed</span>
+                <span>↗</span>
+              </a>
+              <a class="direct-btn direct-btn--line" href="https://github.com/Youssef-GIT365" target="_blank" rel="noopener">
+                <span>GitHub · Youssef-GIT365</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="postcard" id="postcard-form" novalidate>
+            <div class="postcard__in">
+              <div class="postcard__top">
+                <div>
+                  <div class="mono" style="font-size:11px;color:var(--cobalt);font-weight:700;">PAR AVION · بريد جوي</div>
+                  <div style="font-size:22px;font-weight:800;margin-top:2px;" data-en="Cairo Postcard · To Youssef" data-ar="بطاقة بريدية · إلى يوسف">
+                    Cairo Postcard · To Youssef
+                  </div>
+                </div>
+                <div class="postage-stamp" aria-hidden="true">
+                  <span>EGYPT</span>
+                  <span style="font-size:13px;">★</span>
+                  <span>FLUTTER</span>
+                </div>
+              </div>
+
+              <div class="pc-field">
+                <label for="pc-name" data-en="FROM · YOUR NAME" data-ar="المرسل · اسمك">FROM · YOUR NAME</label>
+                <input id="pc-name" name="name" type="text" placeholder="Ahmed Hassan" required />
+              </div>
+              <div class="pc-field">
+                <label for="pc-email" data-en="REPLY TO · EMAIL" data-ar="البريد الإلكتروني">REPLY TO · EMAIL</label>
+                <input id="pc-email" name="email" type="email" placeholder="you@company.com" required />
+              </div>
+              <div class="pc-field">
+                <label for="pc-msg" data-en="MESSAGE" data-ar="رسالتك">MESSAGE</label>
+                <textarea id="pc-msg" name="msg" placeholder="Tell me about the Flutter role or project..." required></textarea>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                <button type="submit" class="pc-send" data-en="DISPATCH VIA WHATSAPP ↗" data-ar="إرسال عبر واتساب ↗">
+                  DISPATCH VIA WHATSAPP ↗
+                </button>
+                <span id="pc-status" style="font-size:13.5px;font-weight:700;color:var(--cobalt);"></span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="w footer__in">
+        <span>© 2026 Youssef Ahmed · ITECH · Cairo</span>
+        <div style="display:flex;gap:18px;">
+          <a href="https://github.com/Youssef-GIT365" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/youssef-ahmed-739438308/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://wa.me/201091613465" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- CLEAN PAPER CASE STUDY MODAL -->
+    <div class="modal" id="case-modal" role="dialog" aria-modal="true">
+      <div class="modal__panel" id="modal-panel"></div>
+    </div>
+
+    <script>
+      const APPS = [
+        {
+          id: 'nawy',
+          tag: '01 · NAWY ORDERS · MULTI-TENANT WHITE-LABEL',
+          title: { en: 'Nawy Orders', ar: 'ناوي أوردرز' },
+          desc: {
+            en: 'Scalable white-label food ordering platform (Android & iOS) powering multiple restaurant brands (Pablo, Etra, Primos) from a single codebase with runtime ETag-cached branding, 19 Clean Architecture modules, SignalR live tracking, and 3-step AWS S3 payment proof verification.',
+            ar: 'تطبيق طلبات أكل White-Label Multi-Tenant (أندرويد وiOS) بيشغّل أكتر من براند مطاعم من كود واحد مع تغيير الألوان واللوجو وقت التشغيل بـ ETag، ١٩ موديول بـ Clean Architecture، تتبع لحظي عبر SignalR، ورفع إيصالات الدفع على AWS S3 في ٣ خطوات.',
+          },
+          metric: '● 19 MODULES · MULTI-TENANT · SIGNALR',
+          stack: [
+            'Flutter (FVM)', 'BLoC / Cubit', 'Clean Architecture', 'GetIt', 'GoRouter',
+            'Dio & Retrofit', 'Dartz', 'SignalR', 'FCM', 'AWS S3 Presigned', 'Flutter Map', 'PDF E-Receipts', 'Sentry'
+          ],
+          highlights: {
+            en: [
+              'Single-codebase flavor system (pablo, etra, primos) with runtime ETag-cached branding & brand-aware AppSkeletonizer.',
+              'Full ordering pipeline: guest-first browsing, /orders/preview live server quotes, promo coupons, & Idempotency-Key checkout.',
+              '3-step AWS S3 payment proof flow (InstaPay & E-Wallets) using an isolated Dio client without Auth headers + live review timers.',
+              'SignalR real-time order tracking, FCM deep-link notifications, flutter_map picker, PDF/HTML e-receipts, smart 1-tap reorder, loyalty tiers, & AI support chat.'
+            ],
+            ar: [
+              'نظام Flavors واحد لأكتر من براند مطاعم (pablo, etra, primos) مع تطبيق الألوان واللوجو ديناميكيًا وقت التشغيل بكاش ETag.',
+              'مسار طلب كامل: تصفح كضيف، تسعير لحظي من السيرفر (/orders/preview)، كوبونات، وحماية ضد التكرار بـ Idempotency-Key.',
+              'رفع إيصالات إنستاباي والمحافظ على AWS S3 في ٣ خطوات عبر Dio منفصل بدون Auth header مع شاشة مراجعة حية.',
+              'تتبع لحظي بـ SignalR، إشعارات FCM بـ Deep Linking، خرائط flutter_map، فواتير PDF، إعادة الطلب بضغطة، نظام ولاء، وشات دعم AI.'
+            ]
+          },
+          notes: {
+            en: 'NDA production app — UI screenshots are intentionally omitted. Architecture highlights, 19-module Clean Architecture breakdown, and engineering trade-offs are documented above.',
+            ar: 'تطبيق إنتاجي خاضع للسرية (NDA) — لم يتم عرض لقطات شاشة احترامًا لخصوصية المشروع، مع توثيق كامل للمعمارية والـ ١٩ موديول أعلاه.',
+          },
+          github: 'https://github.com/Youssef-GIT365',
+        },
+        {
+          id: 'elmwood',
+          tag: '02 · ELMWOOD GAME',
+          title: { en: 'Elmwood Game', ar: 'لعبة Elmwood' },
+          desc: {
+            en: 'Interactive detective investigation game combining structured case clues and dynamic AI suspect replies via Gemini & Node.js.',
+            ar: 'لعبة تحقيق تفاعلية بتجمع بين الأدلة المترابطة وردود المشتبه بهم الذكية عبر Gemini وNode.js.',
+          },
+          metric: '● GEMINI + FALLBACK ENGINE',
+          stack: ['Node.js', 'Gemini AI', 'ChatGPT API', 'Case Engine', 'Automated Tests'],
+          highlights: {
+            en: [
+              'Dynamic in-character suspect dialogues backed by Gemini & ChatGPT adapters with automatic fallback.',
+              'Structured JSON case modules for clues, timelines, and episode expansion.',
+              'Automated case API test scripts validating dialogue prompts and clue unlocking.'
+            ],
+            ar: [
+              'حوارات ذكية مع المشتبه بهم مدعومة بـ Gemini وChatGPT مع تحويل تلقائي عند أي تعطل.',
+              'ملفات قضية منظمة للأدلة والخط الزمني وتوسيع الحلقات.',
+              'سكريبتات اختبار آلية لمسارات القضية وفتح الأدلة.'
+            ]
+          },
+          notes: {
+            en: 'Separated suspect dialogue prompts and case timelines on the server with automated case flow test scripts and dual-provider AI fallback.',
+            ar: 'عزلنا سياق القضية والأدلة على السيرفر مع اختبارات آلية لمسارات التحقيق ومزود ذكاء اصطناعي احتياطي.',
+          },
+          github: 'https://github.com/Youssef-GIT365/elmwood',
+        },
+        {
+          id: 'movies',
+          tag: '03 · MOVIES APP',
+          title: { en: 'Movies App', ar: 'تطبيق الأفلام' },
+          desc: {
+            en: 'Clean Architecture Flutter discovery app using flutter_bloc, Dio, Dartz Either error handling, GetIt DI, and shimmer image caching.',
+            ar: 'تطبيق أفلام بـ Clean Architecture صارمة باستخدام flutter_bloc وDio وDartz وGetIt وكاش ذكي للصور.',
+          },
+          metric: '● CLEAN ARCH · GET_IT · DIO',
+          stack: ['Flutter', 'flutter_bloc', 'Dio', 'Dartz', 'GetIt', 'Equatable', 'Shimmer', 'CachedNetworkImage'],
+          highlights: {
+            en: [
+              'Strict Data / Domain / Presentation layers wired via GetIt dependency injection.',
+              'Every API call returns Either<Failure, T> via Dartz for explicit, crash-free error handling.',
+              '60fps media browsing with carousel_slider, cached_network_image, shimmer skeletons, & Equatable BLoC states.'
+            ],
+            ar: [
+              'فصل كامل لطبقات Data / Domain / Presentation مع حقن الاعتماديات عبر GetIt.',
+              'كل طلب شبكة بيرجع Either<Failure, T> عبر Dartz لمعالجة الأخطاء بدون أي كراش.',
+              'تجربة تصفح 60fps مع carousel_slider وكاش للصور وShimmer وEquatable.'
+            ]
+          },
+          notes: {
+            en: 'Every remote call maps cleanly into Either<Failure, T> via Dartz and uses Equatable in BLoC states so carousels stay smooth at 60fps.',
+            ar: 'كل طلب شبكة بيرجع Either<Failure, T> عبر Dartz مع Equatable في حالات الـ BLoC لضمان سكرول سلس 60fps.',
+          },
+          github: 'https://github.com/Youssef-GIT365/movie',
+        },
+      ];
+
+      let lang = 'en';
+      let activeApp = 0;
+
+      function renderPhone(i) {
+        activeApp = i;
+        const app = APPS[i];
+        document.querySelectorAll('#phone-tabs .ptab').forEach((b, j) => b.classList.toggle('is-active', j === i));
+        document.getElementById('ph-tag').textContent = app.tag;
+        document.getElementById('ph-title').textContent = app.title[lang];
+        document.getElementById('ph-desc').textContent = app.desc[lang];
+        document.getElementById('ph-metric').textContent = app.metric;
+      }
+
+      document.querySelectorAll('#phone-tabs .ptab').forEach((btn) => {
+        btn.addEventListener('click', () => renderPhone(Number(btn.getAttribute('data-app'))));
+      });
+
+      // Case Modal
+      const modal = document.getElementById('case-modal');
+      const panel = document.getElementById('modal-panel');
+      document.querySelectorAll('[data-open]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-open');
+          const app = APPS.find((a) => a.id === id);
+          if (!app) return;
+          const isAr = lang === 'ar';
+          panel.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:18px;">
+              <span class="mono" style="font-size:12px;color:var(--cobalt);font-weight:700;">${app.tag}</span>
+              <button type="button" id="m-close" style="background:transparent;border:1.5px solid var(--ink);padding:5px 12px;border-radius:4px;font-family:var(--font-mono);font-weight:700;">${isAr ? 'إغلاق ✕' : 'CLOSE ✕'}</button>
+            </div>
+            <h2 style="margin:0 0 10px;font-size:32px;">${app.title[lang]}</h2>
+            <p style="margin:0 0 16px;color:var(--ink-2);font-size:16px;">${app.desc[lang]}</p>
+            <ul style="margin:0 0 18px;padding-inline-start:18px;color:var(--ink);font-size:14.5px;line-height:1.6;">
+              ${app.highlights[lang].map((h) => `<li style="margin-bottom:6px;">${h}</li>`).join('')}
+            </ul>
+            <div style="padding:14px 16px;background:#ece6d8;border-radius:4px;margin-bottom:18px;">
+              <div class="mono" style="font-size:11px;color:var(--ink-2);margin-bottom:6px;">${isAr ? 'ملاحظة هندسية' : 'ENGINEERING NOTE'}</div>
+              <p style="margin:0;font-size:14.5px;">${app.notes[lang]}</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;">
+              ${app.stack.map((s) => `<span class="mono" style="font-size:11px;padding:4px 10px;border:1.5px solid var(--ink);border-radius:3px;">${s}</span>`).join('')}
+            </div>
+            <a href="${app.github}" target="_blank" rel="noopener" style="display:inline-block;padding:11px 20px;background:var(--ink);color:var(--paper);text-decoration:none;border-radius:4px;font-weight:700;">
+              ${isAr ? 'عرض الكود على GitHub ↗' : 'View on GitHub ↗'}
+            </a>
+          `;
+          modal.classList.add('is-open');
+          document.getElementById('m-close').addEventListener('click', () => modal.classList.remove('is-open'));
+        });
+      });
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('is-open'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('is-open'); });
+
+      // Postcard WhatsApp Dispatch
+      document.getElementById('postcard-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        const name = String(fd.get('name') || '').trim();
+        const email = String(fd.get('email') || '').trim();
+        const msg = String(fd.get('msg') || '').trim();
+        const status = document.getElementById('pc-status');
+        if (!name || !email || !msg) {
+          status.textContent = lang === 'ar' ? 'املى كل الخانات الأول.' : 'Please fill in all fields.';
+          return;
+        }
+        const text = `Hi Youssef, I'm ${name} (${email}).\n${msg}`;
+        window.open(`https://wa.me/201091613465?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        status.textContent = lang === 'ar' ? 'تم تجهيز الرسالة على واتساب ✓' : 'Opening WhatsApp ✓';
+      });
+
+      // Bilingual Switch
+      const langBtn = document.getElementById('lang-btn');
+      langBtn.addEventListener('click', () => {
+        lang = lang === 'en' ? 'ar' : 'en';
+        const isAr = lang === 'ar';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+        langBtn.textContent = isAr ? 'EN' : 'العربية';
+        document.querySelectorAll('[data-en][data-ar]').forEach((el) => {
+          el.textContent = el.getAttribute(isAr ? 'data-ar' : 'data-en');
+        });
+        renderPhone(activeApp);
+      });
+    </script>
+  </body>
+</html>
