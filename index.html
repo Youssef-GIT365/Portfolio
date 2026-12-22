@@ -978,7 +978,7 @@
             <div class="phone-tabs" id="phone-tabs">
               <button type="button" class="ptab is-active" data-app="0">Nawy Orders</button>
               <button type="button" class="ptab" data-app="1">Last Seen</button>
-              <button type="button" class="ptab" data-app="2">Movies App</button>
+              <button type="button" class="ptab" data-app="2">E-Commerce</button>
             </div>
           </div>
         </div>
@@ -1046,25 +1046,27 @@
               </div>
             </button>
 
-            <!-- 3. MOVIES APP — 35MM CINEMA FILM PASS -->
-            <button type="button" class="artifact-btn" data-open="movies">
+            <!-- 3. E-COMMERCE APP — RETAIL ORDER TAG -->
+            <button type="button" class="artifact-btn" data-open="ecommerce">
               <div class="artifact-lift">
-                <div class="cinema-pass">
-                  <div class="sprockets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-                  <div class="cinema-pass__in">
-                    <div class="mono" style="font-size:10.5px;color:var(--crimson);font-weight:700;">35MM · NOW SHOWING</div>
-                    <div style="font-size:24px;font-weight:800;line-height:1.1;margin:4px 0 10px;">MOVIES APP</div>
-                    <div class="spec-slip__row"><span>ARCH</span><span>CLEAN</span></div>
-                    <div class="spec-slip__row"><span>STATE</span><span>BLOC</span></div>
-                    <div class="spec-slip__row"><span>NET/DI</span><span>DIO · GET_IT</span></div>
-                    <div class="mono" style="font-size:10px;color:var(--ink-2);margin-top:10px;">DARTZ · SHIMMER · CACHE</div>
+                <div class="waybill" style="background:var(--cinema);">
+                  <div class="waybill__bar" style="background:#2b2320;">
+                    <span>STORE TAG · #EC-104</span>
+                    <span>AR · EN</span>
                   </div>
-                  <div class="sprockets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="waybill__body">
+                    <div class="mono" style="font-size:10.5px;color:var(--crimson);font-weight:700;">SHOPPING · CLEAN ARCH</div>
+                    <div style="font-size:24px;font-weight:800;line-height:1.1;margin:4px 0 10px;">E-COMMERCE APP</div>
+                    <div class="spec-slip__row"><span>STATE</span><span>BLOC / CUBIT</span></div>
+                    <div class="spec-slip__row"><span>NET / DI</span><span>DIO · GET_IT</span></div>
+                    <div class="spec-slip__row"><span>CHECKOUT</span><span>CART · COD</span></div>
+                    <div class="mono" style="font-size:10px;color:var(--ink-2);margin-top:10px;">SHAREDPREFS · SCREENUTIL · RTL</div>
+                  </div>
                 </div>
               </div>
               <div class="artifact-caption">
-                <h3 data-en="Movies App" data-ar="تطبيق الأفلام">Movies App</h3>
-                <p data-en="Clean Architecture · flutter_bloc & Dio" data-ar="Clean Architecture · flutter_bloc وDio">Clean Architecture · flutter_bloc & Dio</p>
+                <h3 data-en="E-Commerce App" data-ar="تطبيق المتجر الإلكتروني">E-Commerce App</h3>
+                <p data-en="Cross-platform shopping · Clean Arch, BLoC & Dio" data-ar="تطبيق تسوق · Clean Architecture وBLoC وDio">Cross-platform shopping · Clean Arch, BLoC & Dio</p>
               </div>
             </button>
           </div>
@@ -1277,32 +1279,34 @@
           github: 'https://github.com/Youssef-GIT365/elmwood',
         },
         {
-          id: 'movies',
-          tag: '03 · MOVIES APP · CLEAN ARCHITECTURE',
-          title: { en: 'Movies App', ar: 'تطبيق الأفلام' },
+          id: 'ecommerce',
+          tag: '03 · E-COMMERCE APP · CLEAN ARCHITECTURE',
+          title: { en: 'E-Commerce App', ar: 'تطبيق المتجر الإلكتروني' },
           desc: {
-            en: 'Clean Architecture Flutter discovery app using flutter_bloc, Dio, Dartz Either error handling, GetIt DI, and shimmer image caching.',
-            ar: 'تطبيق أفلام بـ Clean Architecture صارمة باستخدام flutter_bloc وDio وDartz وGetIt وكاش ذكي للصور.',
+            en: 'Cross-platform Flutter shopping app built with Clean Architecture, BLoC/Cubit, GetIt, Dio interceptors, SharedPreferences, and responsive AR/EN RTL/LTR layouts via Flutter ScreenUtil.',
+            ar: 'تطبيق تسوق إلكتروني بـ Flutter مبني بـ Clean Architecture وBLoC/Cubit وGetIt وDio Interceptors وSharedPreferences مع دعم كامل للعربي والإنجليزي وتصميم متجاوب بـ Flutter ScreenUtil.',
           },
-          metric: '● CLEAN ARCH · GET_IT · DIO',
-          stack: ['Flutter', 'flutter_bloc', 'Dio', 'Dartz', 'GetIt', 'Equatable', 'Shimmer', 'CachedNetworkImage'],
+          metric: '● CLEAN ARCH · GET_IT · DIO · RTL',
+          stack: ['Flutter', 'Clean Architecture', 'BLoC / Cubit', 'GetIt', 'Dio', 'SharedPreferences', 'Flutter ScreenUtil', 'AR / EN RTL'],
           highlights: {
             en: [
-              'Strict Data / Domain / Presentation layers wired via GetIt dependency injection.',
-              'Every API call returns Either<Failure, T> via Dartz for explicit, crash-free error handling.',
-              '60fps media browsing with carousel_slider, cached_network_image, shimmer skeletons, & Equatable BLoC states.'
+              'Built a cross-platform shopping app with authentication, persistent sessions, and token handling through Dio interceptors.',
+              'Developed product browsing with search and filtering by category and brand, plus full product details.',
+              'Implemented a synced cart and wishlist with cash-on-delivery checkout and profile management.',
+              'Added Arabic/English localization (RTL/LTR) and a responsive UI with Flutter ScreenUtil.'
             ],
             ar: [
-              'فصل كامل لطبقات Data / Domain / Presentation مع حقن الاعتماديات عبر GetIt.',
-              'كل طلب شبكة بيرجع Either<Failure, T> عبر Dartz لمعالجة الأخطاء بدون أي كراش.',
-              'تجربة تصفح 60fps مع carousel_slider وكاش للصور وShimmer وEquatable.'
+              'تطبيق تسوق متكامل بتسجيل دخول، حفظ الجلسات، وإدارة التوكن عبر Dio Interceptors وSharedPreferences.',
+              'تصفح المنتجات مع البحث والفلترة حسب القسم والبراند وصفحة تفاصيل المنتج.',
+              'سلة مشتريات ومفضلة متزامنة مع الدفع عند الاستلام (Cash on Delivery) وإدارة الملف الشخصي.',
+              'دعم كامل للعربية والإنجليزية (RTL/LTR) وواجهة متجاوبة باستخدام Flutter ScreenUtil.'
             ]
           },
           notes: {
-            en: 'Every remote call maps cleanly into Either<Failure, T> via Dartz and uses Equatable in BLoC states so carousels stay smooth at 60fps.',
-            ar: 'كل طلب شبكة بيرجع Either<Failure, T> عبر Dartz مع Equatable في حالات الـ BLoC لضمان سكرول سلس 60fps.',
+            en: 'Architected cleanly with BLoC/Cubit and GetIt DI, handling auth tokens transparently in Dio interceptors and scaling smoothly across screen sizes with Flutter ScreenUtil.',
+            ar: 'مبني بـ Clean Architecture وBLoC/Cubit وGetIt مع إدارة التوكن عبر Dio Interceptors وتجاوب كامل للشاشات بـ Flutter ScreenUtil.',
           },
-          github: 'https://github.com/Youssef-GIT365/movie',
+          github: 'https://github.com/Youssef-GIT365/e_commerce_app',
         },
       ];
 
