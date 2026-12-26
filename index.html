@@ -449,11 +449,37 @@
       .artifact-btn:nth-child(1) .artifact-lift { transform: rotate(-1.8deg); }
       .artifact-btn:nth-child(2) { margin-top: 34px; }
       .artifact-btn:nth-child(2) .artifact-lift { transform: rotate(1.4deg); }
-      .artifact-btn:nth-child(3) { margin-top: 14px; }
-      .artifact-btn:nth-child(3) .artifact-lift { transform: rotate(-1.2deg); }
+      .artifact-col:nth-child(3) { margin-top: 14px; }
+      .artifact-col:nth-child(3) .artifact-lift { transform: rotate(-1.2deg); }
 
       .artifact-btn:hover .artifact-lift {
         transform: translateY(-7px) rotate(0deg);
+      }
+
+      .artifact-title-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .gh-icon-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        border: 1px solid var(--desk-line);
+        background: var(--desk-deep);
+        color: var(--on-desk-muted);
+        text-decoration: none;
+        transition: color 160ms ease, border-color 160ms ease, transform 160ms ease;
+      }
+
+      .gh-icon-link:hover {
+        color: var(--accent-gold);
+        border-color: var(--accent-gold);
+        transform: translateY(-1px);
       }
 
       /* ARTIFACT 1: SHIPPING WAYBILL (NAWY ORDERS) */
@@ -1048,28 +1074,44 @@
             </button>
 
             <!-- 3. E-COMMERCE APP — RETAIL ORDER TAG -->
-            <button type="button" class="artifact-btn" data-open="ecommerce">
-              <div class="artifact-lift">
-                <div class="waybill" style="background:var(--cinema);">
-                  <div class="waybill__bar" style="background:#2b2320;">
-                    <span>STORE TAG · #EC-104</span>
-                    <span>AR · EN</span>
-                  </div>
-                  <div class="waybill__body">
-                    <div class="mono" style="font-size:10.5px;color:var(--crimson);font-weight:700;">SHOPPING · CLEAN ARCH</div>
-                    <div style="font-size:24px;font-weight:800;line-height:1.1;margin:4px 0 10px;">E-COMMERCE APP</div>
-                    <div class="spec-slip__row"><span>STATE</span><span>BLOC / CUBIT</span></div>
-                    <div class="spec-slip__row"><span>NET / DI</span><span>DIO · GET_IT</span></div>
-                    <div class="spec-slip__row"><span>CHECKOUT</span><span>CART · COD</span></div>
-                    <div class="mono" style="font-size:10px;color:var(--ink-2);margin-top:10px;">SHAREDPREFS · SCREENUTIL · RTL</div>
+            <div class="artifact-col">
+              <button type="button" class="artifact-btn" data-open="ecommerce">
+                <div class="artifact-lift">
+                  <div class="waybill" style="background:var(--cinema);">
+                    <div class="waybill__bar" style="background:#2b2320;">
+                      <span>STORE TAG · #EC-104</span>
+                      <span>AR · EN</span>
+                    </div>
+                    <div class="waybill__body">
+                      <div class="mono" style="font-size:10.5px;color:var(--crimson);font-weight:700;">SHOPPING · CLEAN ARCH</div>
+                      <div style="font-size:24px;font-weight:800;line-height:1.1;margin:4px 0 10px;">E-COMMERCE APP</div>
+                      <div class="spec-slip__row"><span>STATE</span><span>BLOC / CUBIT</span></div>
+                      <div class="spec-slip__row"><span>NET / DI</span><span>DIO · GET_IT</span></div>
+                      <div class="spec-slip__row"><span>CHECKOUT</span><span>CART · COD</span></div>
+                      <div class="mono" style="font-size:10px;color:var(--ink-2);margin-top:10px;">SHAREDPREFS · SCREENUTIL · RTL</div>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </button>
               <div class="artifact-caption">
-                <h3 data-en="E-Commerce App" data-ar="تطبيق المتجر الإلكتروني">E-Commerce App</h3>
+                <div class="artifact-title-row">
+                  <h3 data-en="E-Commerce App" data-ar="تطبيق المتجر الإلكتروني">E-Commerce App</h3>
+                  <a
+                    class="gh-icon-link"
+                    href="https://github.com/Youssef-GIT365/e-commerce"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="E-Commerce App on GitHub"
+                    title="View on GitHub"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.04 11.04 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.15 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                    </svg>
+                  </a>
+                </div>
                 <p data-en="Cross-platform shopping · Clean Arch, BLoC & Dio" data-ar="تطبيق تسوق · Clean Architecture وBLoC وDio">Cross-platform shopping · Clean Arch, BLoC & Dio</p>
               </div>
-            </button>
+            </div>
           </div>
         </div>
       </section>
